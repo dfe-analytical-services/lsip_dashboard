@@ -827,9 +827,11 @@ Shiny.addCustomMessageHandler(\'updateActiveNav\', function(activeId) {
             div(
               class = "panel-body",
               h2("Latest update"),
-              p("3 Dec 2026 (1.6.24)"),
+              p("11 Dec 2026 (1.6.24)"),
               tags$ul(
                 tags$li("Update to latest APS employment data."),
+                tags$li("Update to latest FE achievement and participation data."),
+                tags$li("Update to latest FE apprenticeship data."),
                 tags$li("Update to latest business demography data.")
               ),
               details(
