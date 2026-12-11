@@ -3,7 +3,7 @@
 # From https://explore-education-statistics.service.gov.uk/find-statistics/further-education-and-skills/2025-26
 
 I_FeProvLevelAge<-read.csv("https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/66fd40a0-74f2-4683-bdb8-5eb95012bcdc/csv")|> 
-  filter(time_period<=202425) #filter to whole years only ignoring provisional data
+  filter(time_period<=202526) #filter to whole years only ignoring provisional data
 
 # tidy up data
 F_FeProvLevelAge <- I_FeProvLevelAge %>%
@@ -82,8 +82,8 @@ groupedStats <- feWithAreas %>%
                 "York and North Yorkshire CA",
                 "Devon and Torbay CA", "Greater Lincolnshire CA", "Hull and East Yorkshire CA", "Lancashire CA"
               ) |
-              # since the ilr only publish the latest 3 years lsip we need to calculate the history of those as well
-              (stringr::str_sub(geogConcat, -4, -1) == "LSIP" & !(chartPeriod %in% c("AY22/23","AY23/24", "AY24/25")))
+              # since the ilr do not publish AY21/22 lsip we need to calculate that as well
+              (stringr::str_sub(geogConcat, -4, -1) == "LSIP" & chartPeriod == "AY21/22")
          )) %>%
   ungroup() %>%
   select(-newArea, -achievements_rate_per_100000_population, -starts_rate_per_100000_population, -participation_rate_per_100000_population) %>%

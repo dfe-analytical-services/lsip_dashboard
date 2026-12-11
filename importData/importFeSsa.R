@@ -1,7 +1,7 @@
 ### 2.2.1 Achievements by SSAt1, LAD, gender, level------------
 
 #An old publication might need to be used here to get a full years data (ie not part year provisional in the latest release)
-I_FeSsa<-read.csv("https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/7ffc6f6f-cc7a-4f78-8224-7a91984c8782/csv")
+I_FeSsa<-read.csv("https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/c7199761-f795-4732-aa83-020867770c4e/csv")
 
 #Tidy up the data
 feSsaTidy <- I_FeSsa %>%
