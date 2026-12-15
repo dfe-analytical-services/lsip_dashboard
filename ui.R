@@ -827,15 +827,22 @@ Shiny.addCustomMessageHandler(\'updateActiveNav\', function(activeId) {
             div(
               class = "panel-body",
               h2("Latest update"),
-              p("2 Nov 2026 (1.6.23)"),
+              p("11 Dec 2026 (1.6.24)"),
               tags$ul(
-                tags$li("Added 16-17 year old NEET data."),
-                tags$li("Update job adverts data.")
+                tags$li("Update to latest APS employment data."),
+                tags$li("Update to latest FE achievement and participation data."),
+                tags$li("Update to latest FE apprenticeship data."),
+                tags$li("Update to latest business demography data.")
               ),
               details(
                 label = "Previous updates",
                 inputId = "PreviousUpdate",
                 p(
+                  p("2 Nov 2026 (1.6.23)"),
+                  tags$ul(
+                    tags$li("Added 16-17 year old NEET data."),
+                    tags$li("Update job adverts data.")
+                  ),
                   p("21 Oct 2026 (1.6.22)"),
                   tags$ul(
                     tags$li("Added detailed apprenticeship data to the Local Skills tab. Find it in the metrics dropdown."),

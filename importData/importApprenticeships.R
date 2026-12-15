@@ -1,7 +1,7 @@
 # Get app data in detail from underlying data file
 # The url will change for each new AY.
 
-url <- "https://content.explore-education-statistics.service.gov.uk/api/releases/cd40bdd7-0927-4ccd-8197-37668e1da233/files/5754d4c2-88dd-41b1-b51a-9ca367925aa1"
+url <- "https://content.explore-education-statistics.service.gov.uk/api/releases/14557036-4878-45d3-a7aa-3416e0c88900/files/06ab9c08-bc25-4334-838d-91497910516b"
 
 zip_file <- tempfile(fileext = ".zip")
 
@@ -19,7 +19,7 @@ I_app_detail <- read.csv(csv_files[1])
 # tidy up data
 F_app_detail <- I_app_detail |> 
   # select needed columns and rows
-  select(time_period=year,area=learner_home_lad
+  select(time_period=academic_year,area=learner_home_lad
 ,areaCode=learner_home_lad_code,Age=age_summary,Level=apps_level,SSA=ssa_tier_1,Standard=st_code,std_fwk_name,value = achievements) |> 
   mutate(Standard = paste0(Standard," - ",std_fwk_name)) |> 
   mutate(geographic_level="Local authority district") |> 

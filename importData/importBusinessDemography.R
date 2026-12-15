@@ -4,27 +4,24 @@
 firstRow <- 4
 
 #Download data
-url<-"https://www.ons.gov.uk/file?uri=/businessindustryandtrade/business/activitysizeandlocation/datasets/businessdemographyreferencetable/current/businessdemographyexceltables2024.xlsx"
+url<-"https://www.ons.gov.uk/file?uri=/businessindustryandtrade/business/activitysizeandlocation/datasets/businessdemographyreferencetable/current/businessdemographyexceltables2025.xlsx"
 tmp <- tempfile(fileext = ".xlsx")
 download.file(url, tmp, mode = "wb")
 
 # births
-I_births_ONS19<-read.xlsx(tmp, sheet = "Table 1.1a", skipEmptyRows = T, startRow = firstRow)
-I_births_ONS20<-read.xlsx(tmp, sheet = "Table 1.1b", skipEmptyRows = T, startRow = firstRow)
-I_births_ONS2123<-read.xlsx(tmp, sheet = "Table 1.1c", skipEmptyRows = T, startRow = firstRow)
-I_births_ONS24<-read.xlsx(tmp, sheet = "Table 1.1d", skipEmptyRows = T, startRow = firstRow)
+I_births_ONS20<-read.xlsx(tmp, sheet = "Table 1.1a", skipEmptyRows = T, startRow = firstRow)
+I_births_ONS2123<-read.xlsx(tmp, sheet = "Table 1.1b", skipEmptyRows = T, startRow = firstRow)
+I_births_ONS2425<-read.xlsx(tmp, sheet = "Table 1.1c", skipEmptyRows = T, startRow = firstRow)
 
 # deaths
-I_deaths_ONS19<-read.xlsx(tmp, sheet = "Table 2.1a", skipEmptyRows = T, startRow = firstRow)
-I_deaths_ONS20<-read.xlsx(tmp, sheet = "Table 2.1b", skipEmptyRows = T, startRow = firstRow)
-I_deaths_ONS2123<-read.xlsx(tmp, sheet = "Table 2.1c", skipEmptyRows = T, startRow = firstRow)
-I_deaths_ONS24<-read.xlsx(tmp, sheet = "Table 2.1d", skipEmptyRows = T, startRow = firstRow)
+I_deaths_ONS20<-read.xlsx(tmp, sheet = "Table 2.1a", skipEmptyRows = T, startRow = firstRow)
+I_deaths_ONS2123<-read.xlsx(tmp, sheet = "Table 2.1b", skipEmptyRows = T, startRow = firstRow)
+I_deaths_ONS2425<-read.xlsx(tmp, sheet = "Table 2.1c", skipEmptyRows = T, startRow = firstRow)
 
 # active
-I_active_ONS19<-read.xlsx(tmp, sheet = "Table 3.1a", skipEmptyRows = T, startRow = firstRow)
-I_active_ONS20<-read.xlsx(tmp, sheet = "Table 3.1b", skipEmptyRows = T, startRow = firstRow)
-I_active_ONS2123<-read.xlsx(tmp, sheet = "Table 3.1c", skipEmptyRows = T, startRow = firstRow)
-I_active_ONS24<-read.xlsx(tmp, sheet = "Table 3.1d", skipEmptyRows = T, startRow = firstRow)
+I_active_ONS20<-read.xlsx(tmp, sheet = "Table 3.1a", skipEmptyRows = T, startRow = firstRow)
+I_active_ONS2123<-read.xlsx(tmp, sheet = "Table 3.1b", skipEmptyRows = T, startRow = firstRow)
+I_active_ONS2425<-read.xlsx(tmp, sheet = "Table 3.1c", skipEmptyRows = T, startRow = firstRow)
 
 formatBusiness <- function(x, y) {
   colnames(x)[1] <- "areaCode"
@@ -44,18 +41,15 @@ formatBusiness <- function(x, y) {
 businessesWithAreas <-
   # combine all datasets
   bind_rows(
-    formatBusiness(I_births_ONS19, "births"),
     formatBusiness(I_births_ONS20, "births"),
     formatBusiness(I_births_ONS2123, "births"),
-    formatBusiness(I_births_ONS24, "births"),
-    formatBusiness(I_deaths_ONS19, "deaths"),
+    formatBusiness(I_births_ONS2425, "births"),
     formatBusiness(I_deaths_ONS20, "deaths"),
     formatBusiness(I_deaths_ONS2123, "deaths"),
-    formatBusiness(I_deaths_ONS24, "deaths"),
-    formatBusiness(I_active_ONS19, "active"),
+    formatBusiness(I_deaths_ONS2425, "deaths"),
     formatBusiness(I_active_ONS20, "active"),
     formatBusiness(I_active_ONS2123, "active"),
-    formatBusiness(I_active_ONS24, "active")
+    formatBusiness(I_active_ONS2425, "active")
   ) %>%
   # add dates
   mutate(timePeriod = as.Date(paste("01", "Jan", chartPeriod, sep = " "), format = "%d %b %Y")) %>%
